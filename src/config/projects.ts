@@ -1,5 +1,6 @@
-// Add new projects to this array. Projects with `featured: true` get the large
-// case-study layout (Case 01, 02, …); every other project renders as a tile.
+// Projects shown on the computer on the desk (and in the simple view).
+// Order here = order in the project browser. Every fact comes from the CV or the
+// project's own repo / store page — never invent downloads, clients or numbers.
 
 import splash from '../assets/stocklearn/00-splash.webp'
 import dashboard from '../assets/stocklearn/01-dashboard.webp'
@@ -16,26 +17,27 @@ import skSettings from '../assets/sigmakey/06-settings.webp'
 
 export type Screenshot = { src: string; alt: string; label: string }
 
+export type ProjectLink = { label: string; href: string; kind: 'play' | 'github' | 'download' | 'web' }
+
 export type Project = {
   slug: string
   title: string
   tagline: string
+  /** Short status shown as a badge */
+  status: string
+  tone: 'live' | 'demo' | 'soon' | 'wip'
   description: string
+  features: string[]
   tech: string[]
-  features?: string[]
-  /** Who built it / who published it — shown under the title */
+  /** Who built it / who published it */
   credit?: string
-  repo?: string
-  download?: { href: string; label: string }
-  playStore?: string
-  demo?: string
+  links: ProjectLink[]
   screenshots?: Screenshot[]
-  /** Three screens for the case-study stage: [left, center, right] */
-  stage?: [Screenshot, Screenshot, Screenshot]
-  /** Small label on the stage, e.g. "Real app screens · simulated data" */
-  stageNote?: string
+  /** Shown instead of screenshots when there are none */
+  noScreensNote?: string
   disclaimer?: string
-  featured?: boolean
+  /** Desktop-icon look in the project browser */
+  icon: { bg: string; glyph: string }
 }
 
 export const stockLearnScreens = {
@@ -60,52 +62,47 @@ export const sigmaKeyScreens = {
 
 export const projects: Project[] = [
   {
-    slug: 'stocklearn',
-    title: 'StockLearn',
-    tagline: 'Virtual Stock Market Simulator',
+    slug: 'guruvo',
+    title: 'Guruvo',
+    tagline: 'A teacher’s app for students and their own attendance',
+    status: 'Live on Google Play',
+    tone: 'live',
     description:
-      'A Flutter app for learning how the stock market works without risking real money. Start with a virtual balance, browse the market, build a portfolio, and see how simulated trades play out.',
-    tech: ['Flutter', 'Dart', 'Android'],
+      'Designed and developed entirely by me. Teachers see their students by class and section, mark them present, and check who is on leave or absent. They can also follow their own attendance and read notices sent by the admin.',
     features: [
-      'Portfolio dashboard with a virtual balance',
-      'Market browsing with sectors and sentiment',
-      'Portfolio allocation & analytics',
-      'Simulated trading history',
-      'Profit / loss summaries',
+      'Student lists by class and section',
+      'Mark present, see leave and absences',
+      'The teacher’s own attendance',
+      'Notices from the school admin',
     ],
-    repo: 'https://github.com/Riju5380/Stock_learn_app',
-    download: { href: 'https://github.com/Riju5380/Stock_learn_app/releases/latest', label: 'Download APK' },
-    stage: [stockLearnScreens.market, stockLearnScreens.dashboard, stockLearnScreens.portfolio],
-    stageNote: 'Real app screens · simulated data',
-    screenshots: [
-      stockLearnScreens.dashboard,
-      stockLearnScreens.market,
-      stockLearnScreens.portfolio,
-      stockLearnScreens.history,
-      stockLearnScreens.profile,
-    ],
-    disclaimer:
-      'StockLearn is a learning and demonstration project. It is not a real trading or investment platform, and figures shown in the app are simulated.',
-    featured: true,
+    tech: ['Flutter', 'Riverpod', 'Firebase', 'REST API'],
+    credit: 'Built at Astfast Infotech',
+    links: [{ label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.astfast.astfast_teacher_app', kind: 'play' }],
+    noScreensNote: 'Screens coming soon. Until then, the Play Store page has the latest look.',
+    icon: { bg: '#4F7CFF', glyph: 'G' },
   },
   {
-    slug: 'sigma-key-tech',
-    title: 'SIGMA KEY TECH',
-    tagline: 'School Parent App · Live on Google Play',
+    slug: 'parent-apps',
+    title: 'Abhivo & SIGMA KEY TECH',
+    tagline: 'Parent apps for following a child’s day at school',
+    status: 'Live on Google Play',
+    tone: 'live',
     description:
-      'A parent-facing app for schools using RFID gates. Parents get real-time alerts when their child enters or leaves the school gate, follow attendance through the year, and stay up to date with notices from the school.',
-    credit: 'Built at Astfast Infotech · Published by SIGMAKEY',
-    tech: ['Flutter', 'Dart', 'Android'],
+      'Also designed and built by me. Parents see when their child reaches or leaves school, from the RFID card tap at the gate. They can read school notices, check progress reports and attendance history, and apply for leave.',
     features: [
-      'Real-time gate entry / exit alerts from RFID taps',
-      'Yearly and monthly attendance overview',
-      'Academic calendar with present, absent and holidays',
-      'Notice board with Academic, Events and Emergency filters',
-      'Multiple children under one guardian account',
+      'Gate entry and exit from RFID card taps',
+      'Attendance history and academic calendar',
+      'Progress reports',
+      'Leave applications',
+      'Notices with Academic, Events and Emergency filters',
+      'Several children under one guardian account',
     ],
-    playStore: 'https://play.google.com/store/apps/details?id=com.school.parent.parent_app',
-    stage: [sigmaKeyScreens.calendar, sigmaKeyScreens.attendance, sigmaKeyScreens.profile],
-    stageNote: 'Live app · demo account, names changed',
+    tech: ['Flutter', 'Riverpod', 'Firebase', 'REST API'],
+    credit: 'Built at Astfast Infotech · SIGMA KEY TECH published by SIGMAKEY',
+    links: [
+      { label: 'Abhivo on Google Play', href: 'https://play.google.com/store/apps/details?id=com.astfast.parent_app', kind: 'play' },
+      { label: 'SIGMA KEY TECH on Google Play', href: 'https://play.google.com/store/apps/details?id=com.school.parent.parent_app', kind: 'play' },
+    ],
     screenshots: [
       sigmaKeyScreens.attendance,
       sigmaKeyScreens.calendar,
@@ -115,15 +112,102 @@ export const projects: Project[] = [
       sigmaKeyScreens.settings,
     ],
     disclaimer:
-      'Screenshots are from a demo account. Student, guardian and school names have been replaced and contact details blurred to protect privacy.',
-    featured: true,
+      'Screenshots are from a SIGMA KEY TECH demo account. Student, guardian and school names have been replaced to protect privacy.',
+    icon: { bg: '#10B981', glyph: 'A' },
   },
-  // {
-  //   slug: 'next-project',
-  //   title: 'Next Project',
-  //   tagline: 'One-line summary',
-  //   description: 'Short description.',
-  //   tech: ['Flutter'],
-  //   repo: 'https://github.com/Riju5380/...',
-  // },
+  {
+    slug: 'tfn',
+    title: 'TFN',
+    tagline: 'An EdTech app for learning to trade',
+    status: 'Not yet on Play Store',
+    tone: 'soon',
+    description:
+      'Designed and developed by me. Learners watch lessons and practise paper trading with real stock market data, without risking real money. Video streams through Amazon CloudFront into a built-in media player.',
+    features: [
+      'Paper trading on real market data',
+      'Lesson streaming via Amazon CloudFront',
+      'Built-in media player',
+      'Screen recording and screenshots are blocked',
+    ],
+    tech: ['Flutter', 'AWS CloudFront'],
+    credit: 'Built at Astfast Infotech',
+    links: [],
+    noScreensNote: 'No screenshots here, on purpose: the app blocks screen recording and screenshots to protect its course content.',
+    icon: { bg: '#F59E0B', glyph: 'T' },
+  },
+  {
+    slug: 'stocklearn',
+    title: 'StockLearn',
+    tagline: 'A trading-learning app prototype',
+    status: 'Free demo · Android',
+    tone: 'demo',
+    description:
+      'I made this to show my design skills: an offline demo of an EdTech app with paper trading and pixel-perfect UI. Start with a virtual balance, browse the market, build a portfolio, and see how simulated trades play out.',
+    features: [
+      'Portfolio dashboard with a virtual balance',
+      'Market browsing with sectors and sentiment',
+      'Portfolio allocation and analytics',
+      'Simulated trade history with profit and loss',
+    ],
+    tech: ['Flutter', 'Dart', 'Android'],
+    credit: 'Personal project',
+    links: [
+      { label: 'Download APK', href: 'https://github.com/Riju5380/StockLearn/releases/tag/v1.0.0', kind: 'download' },
+      { label: 'Source on GitHub', href: 'https://github.com/Riju5380/StockLearn', kind: 'github' },
+    ],
+    screenshots: [
+      stockLearnScreens.dashboard,
+      stockLearnScreens.market,
+      stockLearnScreens.portfolio,
+      stockLearnScreens.history,
+      stockLearnScreens.profile,
+      stockLearnScreens.splash,
+    ],
+    disclaimer:
+      'StockLearn is a learning and demo project, not a real trading or investment platform. Figures in the app are simulated.',
+    icon: { bg: '#2563EB', glyph: 'S' },
+  },
+  {
+    slug: 'fileguru',
+    title: 'FileGuru',
+    tagline: 'One app to open any file on your phone',
+    status: 'In progress',
+    tone: 'wip',
+    description:
+      'Built for a problem I hit every day: every file type needs its own app, and a PPT app can’t open an MP4 or an MP3. FileGuru opens them all for free, fully offline on the device. I’m still polishing it and fixing bugs.',
+    features: [
+      'PDF, DOCX, XLSX, PPTX, TXT, Markdown, RTF',
+      'EPUB and MOBI books, images, MP4 video, MP3 audio',
+      'Works fully offline, with no network calls',
+      'Pinch-zoom and page or slide navigation',
+    ],
+    tech: ['Kotlin', 'Jetpack Compose', 'Android'],
+    credit: 'Personal project',
+    links: [],
+    noScreensNote: 'Work in progress. Screens will land here once it’s polished.',
+    icon: { bg: '#8B5CF6', glyph: 'F' },
+  },
+  {
+    slug: 'museverse',
+    title: 'MUSEVERSE',
+    tagline: 'A museum you walk through as you scroll',
+    status: 'Live website',
+    tone: 'live',
+    description:
+      'A concept website for an AI-powered virtual exploration platform. Scroll and the museum doors open, you walk down a 3D hall of world landmarks, then move through seven rooms that tell the story of the project.',
+    features: [
+      'Scroll-driven 3D corridor in plain CSS and JavaScript',
+      'Built-in audio guide with the Web Speech API',
+      'Skip links and a reduced-motion grid fallback',
+      'No frameworks, no build step, fast on phones',
+    ],
+    tech: ['HTML', 'CSS 3D', 'JavaScript', 'SVG'],
+    credit: 'Personal project',
+    links: [
+      { label: 'Open the site', href: 'https://riju5380.github.io/museverse/', kind: 'web' },
+      { label: 'Source on GitHub', href: 'https://github.com/Riju5380/museverse', kind: 'github' },
+    ],
+    noScreensNote: 'Best experienced live: open the site and start scrolling.',
+    icon: { bg: '#E11D48', glyph: 'M' },
+  },
 ]

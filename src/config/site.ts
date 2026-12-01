@@ -1,54 +1,93 @@
 // Single source of truth for personal info, links, and copy.
-// Edit values here — components read from this file.
+// Every fact here comes from Srijit's CV. Edit values here — the room and the
+// simple view both read from this file.
 
 export const site = {
   name: 'Srijit Santra',
   firstName: 'Srijit',
   wordmark: 'SS.',
   role: 'App Developer',
-  company: 'Astfast Infotech',
+  location: 'Kolkata, West Bengal',
   email: 'srijitsantra904@gmail.com',
-  status: 'Available for interesting projects',
 
-  hero: {
-    lines: ['Building ideas.', 'Shipping experiences.'],
-    intro:
-      'I’m Srijit — an app developer crafting cross-platform mobile experiences with Flutter, thoughtful UI/UX, and AI-assisted development.',
+  welcome: {
+    title: 'Welcome to my room.',
+    body: 'I’m Srijit Santra, an app developer. Look around: everything in here tells part of my story.',
   },
 
+  // The window
   about: {
-    lines: ['Curious by nature.', 'Developer by choice.'],
+    title: 'Hi, I’m Srijit.',
+    subtitle: 'App developer · Kolkata',
     paragraphs: [
-      'I build mobile apps — mostly with Flutter — and I enjoy the part where a rough idea turns into something people can actually tap, scroll, and use every day.',
-      'I care about the small things that make an app feel right: clear layouts, sensible flows, and interfaces that don’t get in the way. AI-assisted tools are part of how I work — they help me explore ideas and move faster, while the decisions about what to build and how it should feel stay with me.',
+      'I like making creative apps, and I like them pixel perfect.',
+      'I started out as a machine learning engineer, building lightweight ML models for specific tasks. Then I moved into app development. For the past year I’ve been building mobile apps for the company I work at, and to solve my own everyday problems.',
+      'AI is part of how I work. I use agentic tools like Claude CLI and know my way around skills, hooks and context windows. The decisions about what to build and how it should feel stay with me.',
     ],
     facts: [
-      { label: 'Currently', value: 'App Developer at Astfast Infotech' },
-      { label: 'Main focus', value: 'Flutter & cross-platform development' },
-      { label: 'Exploring', value: 'Better development workflows with AI' },
-      { label: 'Outside code', value: 'Photography & bike riding' },
+      { label: 'Currently', value: 'Mobile App Developer at Astfast Infotech' },
+      { label: 'Based in', value: 'Kolkata, West Bengal' },
+      { label: 'Open to', value: 'Relocation or remote work' },
+      { label: 'Main stack', value: 'Flutter · Riverpod · Firebase' },
     ],
   },
 
-  ai: {
-    lines: ['Human creativity.', 'AI acceleration.'],
-    body: 'I use AI-assisted development tools to explore ideas, speed up repetitive work, and get unstuck during implementation. They’re a collaborator in the workflow — not a replacement for engineering judgment. The goal stays the same: useful software and user experiences that feel considered.',
-    steps: [
-      { title: 'Idea', note: 'Define the problem and who it’s for.' },
-      { title: 'Design', note: 'Sketch flows, layouts, and interactions.' },
-      { title: 'Build', note: 'Implement in Flutter, with AI as a pair.' },
-      { title: 'Test', note: 'Try it on real devices, fix what feels off.' },
-      { title: 'Ship', note: 'Release, gather feedback, iterate.' },
+  // The bed. Dreams are drawn from the CV's profile — rewrite them in your own words any time.
+  dreams: {
+    title: 'What I dream about',
+    items: [
+      { title: 'Apps that fix everyday problems', note: 'FileGuru started as one of mine: one free app that opens any file.' },
+      { title: 'Pixel-perfect, creative interfaces', note: 'The kind of UI where people notice the small details.' },
+      { title: 'A great team, anywhere', note: 'I’m open to relocating or working remotely.' },
     ],
   },
+  hobbies: [
+    { id: 'photography', title: 'Photography', note: 'Chasing good light and small details.' },
+    { id: 'rides', title: 'Weekend rides', note: 'Out on the road once the week is done.' },
+  ],
 
+  // The wall — oldest first
+  journey: [
+    {
+      kind: 'education',
+      when: 'Passed 2022',
+      place: 'S.S. Patna High School',
+      title: 'Higher Secondary · Science (PCMB)',
+      detail: 'H.S. 89% · Matric 75%',
+    },
+    {
+      kind: 'education',
+      when: '2022 – 2026',
+      place: 'Brainware University',
+      title: 'B.Tech · Computer Science & Engineering',
+      detail: 'CGPA 9.0',
+    },
+    {
+      kind: 'career',
+      when: 'Jul – Sep 2025',
+      place: 'Techno Exponent',
+      title: 'ML Engineer Intern',
+      detail: 'Built ML models for specific jobs: broken-bone detection from X-ray images, and estimating an electric car’s range from data the user provides.',
+    },
+    {
+      kind: 'career',
+      when: 'Apr 2026 – Present',
+      place: 'Astfast Infotech Pvt. Ltd.',
+      title: 'Mobile App Developer',
+      detail: 'Two school management systems with separate apps for parents and teachers, and an EdTech app with AWS CloudFront video streaming and a paper-trading section.',
+    },
+  ],
+
+  skills: ['Flutter', 'Dart', 'Riverpod', 'Firebase', 'REST API', 'Laravel', 'Git', 'Claude CLI'],
+
+  // The door
   contact: {
-    lines: ['Have an idea?', 'Let’s build it.'],
-    body: 'Interested in mobile apps, creative collaborations, or building something useful? Feel free to reach out.',
+    title: 'Thanks for visiting.',
+    body: 'Have an app idea, a role, or just want to say hi? My door is always open.',
   },
-
-  footer: 'Designed with intention · Built with curiosity',
 } as const
+
+export type JourneyItem = (typeof site.journey)[number]
 
 export type SocialKey = 'email' | 'github' | 'linkedin' | 'instagram'
 
@@ -60,42 +99,3 @@ export const socials: { key: SocialKey; label: string; handle: string; href: str
 ]
 
 export const githubUrl = 'https://github.com/Riju5380'
-
-export const nav = [
-  { id: 'about', label: 'About' },
-  { id: 'work', label: 'Projects' },
-  { id: 'stack', label: 'Stack' },
-  { id: 'contact', label: 'Contact' },
-] as const
-
-export type TechId = 'flutter' | 'dart' | 'laravel' | 'php' | 'cpp'
-
-export const stack: {
-  group: string
-  code: string
-  items: { id: TechId; name: string; description: string }[]
-}[] = [
-  {
-    group: 'Mobile development',
-    code: 'MOB',
-    items: [
-      { id: 'flutter', name: 'Flutter', description: 'One codebase for Android and iOS, with full control over every pixel.' },
-      { id: 'dart', name: 'Dart', description: 'The language behind Flutter — typed, fast, and pleasant to write.' },
-    ],
-  },
-  {
-    group: 'Backend development',
-    code: 'API',
-    items: [
-      { id: 'laravel', name: 'Laravel', description: 'Building APIs and back-office logic that apps can rely on.' },
-      { id: 'php', name: 'PHP', description: 'The foundation under Laravel, used for server-side work.' },
-    ],
-  },
-  {
-    group: 'Programming',
-    code: 'SYS',
-    items: [
-      { id: 'cpp', name: 'C++', description: 'Where I sharpen fundamentals — data structures, algorithms, and problem solving.' },
-    ],
-  },
-]

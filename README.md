@@ -1,9 +1,19 @@
 # Srijit Santra — Portfolio
 
-Personal portfolio for **Srijit Santra**, App Developer at Astfast Infotech (Flutter · cross-platform).
-Dark, editorial "Digital After Dark" design with **StockLearn** as the featured case study.
+Personal portfolio for **Srijit Santra**, App Developer at Astfast Infotech (Flutter).
 
-Built with React 19, TypeScript, Vite, Tailwind CSS v4, Motion (Framer Motion), lucide-react and simple-icons.
+**Step into my room:** the site is a cozy 3D developer's room. Scroll, swipe or drag to turn around; click an object to
+walk up to it.
+
+- **Window**: about me. The sky and the room's light follow the visitor's own clock (dawn, day, sunset or night).
+- **Bed**: dreams and hobbies.
+- **Journey wall**: school, university and work.
+- **Desk**: the computer opens a project browser.
+- **Door**: thank you, plus contact links.
+
+A **Simple view** shows the same content as a normal page.
+
+Built with React 19, TypeScript, Vite, Tailwind CSS v4, three.js via React Three Fiber + drei, Motion, lucide-react and simple-icons.
 
 ## Run locally
 
@@ -49,20 +59,25 @@ BASE_PATH=/portfolio/ npm run build && npx vite preview --base /portfolio/
 
 | What | Where |
 |---|---|
-| Name, role, links, copy for every section, stack, workflow steps | `src/config/site.ts` |
-| Projects (StockLearn + future ones) | `src/config/projects.ts` |
-| StockLearn screenshots | `src/assets/stocklearn/` |
-| Colors, fonts | `src/index.css` (`@theme`) |
+| Name, about, dreams, hobbies, journey, skills, links | `src/config/site.ts` |
+| Projects on the computer | `src/config/projects.ts` |
+| Screenshots | `src/assets/stocklearn/`, `src/assets/sigmakey/` |
+| Room layout, camera stops | `src/room/layout.ts` |
+| Furniture | `src/room/scene/*.tsx` |
+| Day/night colours | `src/room/envState.ts` |
+| UI colors, fonts | `src/index.css` (`@theme`) |
+
+Preview a time of day with `?time=dawn`, `?time=day`, `?time=sunset` or `?time=night`.
 | Page title, description, social preview | `index.html`, `public/og-image.png` |
 | Favicon | `public/favicon.svg` |
 
 ### Adding a project
-Add an object to the `projects` array in `src/config/projects.ts` (a commented template is included).
-It appears as a tile under **More projects**. Set `featured: true` on one project to give it the large layout.
+Add an object to the `projects` array in `src/config/projects.ts`. It appears as a new app on the computer
+(and on the monitor's desktop) and in the simple view.
 
 ### Replacing screenshots
 Screens are 728×1520 WebP files with the phone status bar cropped off. To swap one, replace the file
-with the same name, or add a new file and reference it in `stockLearnScreens` in `projects.ts`.
+with the same name, or add a new file and reference it in `projects.ts`.
 
 ```bash
 # crop the status bar (80px here) and convert to WebP
@@ -70,8 +85,8 @@ cwebp -q 80 -crop 0 80 728 1520 input.jpg -o src/assets/stocklearn/01-dashboard.
 ```
 
 ## Things you may want to replace later
-- `public/og-image.png` — social preview card (currently uses the StockLearn dashboard screen)
+- `public/og-image.png` — social preview card (the room at sunset)
 - StockLearn screenshots in `src/assets/stocklearn/` when the app UI changes
-- Status line "Available for interesting projects" in `site.ts` if your availability changes
 - `VITE_SITE_URL` in `.env` once the final URL is known
 - Add more projects to `projects.ts` as they're ready
+- Screenshots for Guruvo, Abhivo and FileGuru (redact names first)

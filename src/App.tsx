@@ -1,38 +1,52 @@
-import { Background } from './components/Background'
-import { Cursor } from './components/Cursor'
-import { Nav } from './components/Nav'
-import { About } from './sections/About'
-import { AIWorkflow } from './sections/AIWorkflow'
-import { Contact } from './sections/Contact'
-import { Footer } from './sections/Footer'
-import { Hero } from './sections/Hero'
-import { Toolkit } from './sections/Toolkit'
-import { Work } from './sections/Work'
+import { lazy, Suspense, useState } from 'react'
+import { SimpleView } from './SimpleView'
+
+// The 3D room is loaded on demand so the simple view (and the loader) appear fast.
+const RoomExperience = lazy(() => import('./room/RoomExperience'))
+
+type Mode = 'room' | 'simple'
+const KEY = 'ss-view'
+
+function hasWebGL() {
+  try {
+    const c = document.createElement('canvas')
+    return !!(c.getContext('webgl2') || c.getContext('webgl'))
+  } catch {
+    return false
+  }
+}
+
+function initialMode(canRoom: boolean): Mode {
+  if (!canRoom) return 'simple'
+  if (location.hash === '#simple') return 'simple'
+  try {
+    const saved = localStorage.getItem(KEY)
+    if (saved === 'room' || saved === 'simple') return saved
+  } catch {
+    /* storage unavailable */
+  }
+  // Visitors who asked for less motion start with the simple page; they can still enter the room.
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'simple' : 'room'
+}
 
 export default function App() {
+  const [canRoom] = useState(hasWebGL)
+  const [mode, setMode] = useState<Mode>(() => initialMode(canRoom))
+
+  const choose = (m: Mode) => {
+    setMode(m)
+    try {
+      localStorage.setItem(KEY, m)
+    } catch {
+      /* storage unavailable */
+    }
+    if (m === 'simple') window.scrollTo(0, 0)
+  }
+
+  if (mode === 'simple') return <SimpleView canRoom={canRoom} onRoom={() => choose('room')} />
   return (
-    <>
-      <span id="top-anchor" tabIndex={-1} className="sr-only">
-        Top of page
-      </span>
-      <a
-        href="#main"
-        className="fixed left-4 top-4 z-[60] -translate-y-24 rounded-full bg-ink px-5 py-3 text-sm font-medium text-bg transition-transform focus:translate-y-0"
-      >
-        Skip to content
-      </a>
-      <Background />
-      <Nav />
-      <main id="main" tabIndex={-1} className="outline-none">
-        <Hero />
-        <About />
-        <Work />
-        <Toolkit />
-        <AIWorkflow />
-        <Contact />
-      </main>
-      <Footer />
-      <Cursor />
-    </>
+    <Suspense fallback={<div className="fixed inset-0 bg-bg" />}>
+      <RoomExperience onSimple={() => choose('simple')} />
+    </Suspense>
   )
 }

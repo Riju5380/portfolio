@@ -1,20 +1,27 @@
 # CLAUDE.md — Srijit Santra Portfolio
 
-Single-page personal portfolio for **Srijit Santra** (App Developer at Astfast Infotech — Flutter / cross-platform).
-Visual direction: **"Digital After Dark"** — dark, editorial, fine grid + noise, restrained violet/cyan neon.
-Featured projects: **StockLearn** (Flutter virtual stock market simulator, source in `../StockLearn`) and
-**SIGMA KEY TECH** (Flutter school parent app, live on Google Play, built at Astfast Infotech for SIGMAKEY; private source).
+Personal portfolio for **Srijit Santra** (Mobile App Developer at Astfast Infotech — Flutter).
+Visual direction (since 2026-12): **"Step into my room"** — a cozy, stylized 3D developer's room. The visitor
+stands in the middle and turns left/right through five stops; clicking an object walks up to it and opens a panel.
 
+| Stop | Object | Content |
+|---|---|---|
+| 1 | Window | About me + the sky/room lighting follows the **visitor's local time** (dawn / day / sunset / night) |
+| 2 | Bed | Dream cloud: dreams + hobbies (photography, weekend rides) |
+| 3 | Journey wall | Framed cards: school → university → internship → Astfast |
+| 4 | Desk | Computer → project browser ("srijit@room: ~/projects"), skills as sticky notes |
+| 5 | Door | Thank-you hanger + contact |
+
+All facts come from the CV (`Srijit_Santra_CV.pdf`, git-ignored — it contains a phone number).
 Progress is tracked in [`PROGRESS.md`](./PROGRESS.md). **Update it after every milestone** (tick items, add a dated log line).
 
 ## Stack
-- Vite + React 19 + TypeScript
-- Tailwind CSS v4 (via `@tailwindcss/vite`, tokens in `src/index.css` `@theme`)
-- `motion` (Framer Motion) for animation
-- `lucide-react` for UI icons; brand/tech logos from `simple-icons` (LinkedIn inlined) in `src/components/iconData.ts`
-- Fonts self-hosted with `@fontsource-variable/*` (no external font requests)
+- Vite + React 19 + TypeScript, Tailwind CSS v4 (tokens in `src/index.css` `@theme`)
+- **three + @react-three/fiber + @react-three/drei** for the room (lazy-loaded chunk `RoomExperience`)
+- `motion` for UI animation, `lucide-react` icons, `simple-icons` brand logos, self-hosted `@fontsource-variable/*` fonts
 
-Do not add dependencies without a clear reason.
+Do not add dependencies without a clear reason. No external model/texture downloads: every 3D object is built from
+primitives in code and all in-room text is drawn on `<canvas>` (`src/room/textures.ts`).
 
 ## Commands
 ```bash
@@ -25,71 +32,78 @@ npm run preview    # serve dist/ locally
 npm run lint       # oxlint
 BASE_PATH=/portfolio/ npm run build   # build for a GitHub Pages project sub-path
 ```
-
-## Gotchas learned while building
-- `MaskedLines`: the in-view trigger must sit on the heading, not the clipped inner lines (they never intersect).
-- Grid children containing wide content (code panel) need `min-w-0`, or mobile gets horizontal overflow.
-- Elements with `backdrop-filter` become the containing block for `position: fixed` children —
-  the mobile menu is therefore rendered as a sibling of `<header>`.
+Preview a time of day: `?time=dawn|day|sunset|night` (e.g. `http://localhost:5173/?time=night`).
 
 ## Structure
 ```
 src/
-  config/site.ts       # ALL personal info, links, nav items, stack, workflow steps — edit here
-  config/projects.ts   # Project[] — StockLearn is featured; add future projects here
-  components/          # reusable UI (Nav, Cursor, Reveal/MaskedLines, Button, PhoneFrame, Icons, ...)
-  sections/            # page sections in order: Hero, About, Work, Toolkit, AIWorkflow, Contact, Footer
-  hooks/               # useActiveSection, useMediaQuery/useFinePointer
-  assets/stocklearn/   # real StockLearn screenshots (WebP)
-public/                # favicon.svg, og-image, robots.txt
-.github/workflows/     # GitHub Pages deployment
+  App.tsx              # room vs simple view (WebGL check, reduced motion, saved choice, #simple)
+  SimpleView.tsx       # plain scrolling page with the same content
+  config/site.ts       # ALL personal info, about, dreams, hobbies, journey, skills, socials — edit here
+  config/projects.ts   # projects shown on the computer (order = order in the browser)
+  content/             # content components shared by room panels and simple view
+  room/
+    RoomExperience.tsx # Canvas + HUD + panels + loader
+    layout.ts          # room geometry, the five stops, camera poses (target / focusPos / focusLook)
+    store.ts           # UI store (focus, active stop, time preview) + `rig` (per-frame camera values) + actions
+    CameraRig.tsx      # turning, walking up to objects, walk-in intro, view offset beside panels
+    useRoomInput.ts    # wheel / drag / swipe / keyboard → turning
+    timeOfDay.ts       # phases + copy (no three import — keep it that way, it's in the main bundle)
+    envState.ts        # lighting keyframes over 24h, live `env` object
+    textures.ts        # canvas-drawn textures (cards, sticky notes, posters, monitor, city windows…)
+    parts.tsx, util.ts # primitives (Box/Cyl/Ball/Sign), seeded random
+    scene/             # Lights+EnvDriver, Outside (sky, sun/moon, city), Shell (walls, window, clock, shelf), Bed, JourneyWall, Desk, Door, Hotspot+Markers
+    Hud.tsx, Panels.tsx
+public/                # favicon.svg, og-image.png (room at sunset), robots.txt
 ```
+
+## Gotchas learned while building
+- `three` must stay out of the main bundle: anything imported by `content/` or `SimpleView` must not import three.
+- R3F `useFrame` with a priority > 0 takes over rendering — don't use priorities.
+- The side panel shifts the picture with `camera.setViewOffset` (CameraRig), so the object sits beside the panel.
+- Canvas textures need the web fonts loaded first (`useFontsReady` in RoomExperience).
+- Wheel/drag listeners live on the canvas wrapper only; panels are siblings, so scrolling a panel never turns the room.
+- In focus mode a deliberate scroll over the room (not the panel) steps back out; swipe = next/previous object.
+- Playwright `text=Look around` matches the welcome paragraph, not the button — click by role/position in tests.
 
 ## Design tokens
 | Token | Value |
 |---|---|
-| bg | `#09090B` |
-| bg-2 | `#111116` |
-| violet (primary) | `#8B5CF6` |
-| cyan (secondary) | `#22D3EE` |
-| text | `#F4F4F5` |
-| muted | `#A1A1AA` |
-| line | `rgba(255,255,255,0.08)` |
-
-StockLearn mockup uses the real app palette from `../StockLearn/lib/utils/theme.dart`
-(bg `#0B0F19`, card `#151D30`, blue `#2563EB`, green `#10B981`, red `#EF4444`, gold `#F59E0B`).
+| bg / bg-2 / bg-3 | `#100E0D` / `#191614` / `#231F1C` |
+| ink / muted | `#F6EFE3` / `#B9AE9D` |
+| amber (primary) | `#F2A65A` |
+| coral / teal / sky | `#EE6C4D` / `#7FD1C8` / `#8FB4FF` |
+| room walls / accent wall | `#E9DFCD` / `#2F4858` |
+Overlays use the `.glass` class (warm dark frosted glass) so they read at any time of day.
 
 ## Screenshots
-Real StockLearn screenshots (provided by the user, originals in the git-ignored `screenshorts/` folder) live in
-`src/assets/stocklearn/` as 728×1520 WebP with the phone status bar cropped off (it showed personal
-notification/network icons). They are imported in `src/config/projects.ts` (`stockLearnScreens`).
-`PhoneFrame` draws a neutral device frame + status bar around them. The in-app figures are simulated —
-the stage is labelled "Real app screens · simulated data".
-
-SIGMA KEY TECH screens (`src/assets/sigmakey/`) come from a demo account. Every real-looking name was replaced:
-school → "Demo High School", students → "Arjun Roy" / "Ananya Roy", guardian → "Rahul Roy", email → parent.demo@example.com,
-phone → +91 90000 00000. Never add unredacted screenshots of this app; never commit the account credentials.
+StockLearn screens (`src/assets/stocklearn/`) are real, 728×1520 WebP, status bar cropped; figures are simulated.
+SIGMA KEY TECH screens (`src/assets/sigmakey/`) come from a demo account with every name replaced
+(Demo High School / Arjun Roy / Ananya Roy / Rahul Roy / parent.demo@example.com / +91 90000 00000).
+Never add unredacted screenshots of the school apps; never commit account credentials.
+Guruvo, Abhivo, FileGuru have no screenshots yet (text cards). TFN blocks screenshots by design — keep it that way.
 
 ## Content & honesty rules (must follow)
 - Never invent employers, qualifications, clients, testimonials, download counts, achievements, or years of experience.
-- No skill percentages / proficiency bars.
-- Do not invent extra projects. Confirmed: StockLearn, SIGMA KEY TECH. Others go in `projects.ts` when the user supplies them.
-- StockLearn mockup data is illustrative — never present it as real market data. Keep the "learning/demo, not real trading" disclaimer.
+- No skill percentages / proficiency bars. No trophies/awards in the room (none are on the CV).
+- Projects: only those in the CV or confirmed by the user (Guruvo, Abhivo & SIGMA KEY TECH, TFN, StockLearn, FileGuru, MUSEVERSE).
+- Dreams in `site.ts` are drawn from the CV profile — the user may rewrite them.
+- StockLearn data is illustrative; keep its "learning/demo, not real trading" disclaimer.
 - AI copy: AI assists the workflow; it does not replace engineering judgment.
-- No fake functionality: no contact form unless wired to a real service; every button must work.
+- No fake functionality: every button must work. No contact form unless wired to a real service.
+- Don't publish the phone number from the CV unless the user asks.
 
 ## Accessibility & motion rules
-- Respect `prefers-reduced-motion` (use `useReducedMotion` from `motion/react`; CSS fallback in `index.css`).
-- Custom cursor only on fine pointers + wide screens, never hides the native cursor.
-- No scroll-jacking; native smooth anchor scroll only.
-- Every control keyboard accessible with visible `:focus-visible` styles. Mobile menu closes on Esc.
-- Maintain contrast (muted text never below `#A1A1AA` on `#09090B`).
-- Heavy effects (parallax, ambient motion) disabled on small screens / coarse pointers.
+- The room is opt-out: "Simple view" button, `#simple`, automatic when WebGL is missing, and the default for
+  `prefers-reduced-motion` (those visitors can still enter the room; camera moves are then instant).
+- Turning the room with the wheel is intentional (user request) — it only happens over the canvas, never over panels.
+- Every room action is reachable with the keyboard: HUD buttons, ←/→ (or A/D), 1–5, Enter, Esc. Project list is a tablist with arrow keys.
+- Panels move focus to their heading when opened. Visible `:focus-visible` styles everywhere.
+- Phones / coarse pointers / ≤4 cores get "lite" mode: no shadows, lower DPR, no pointer parallax.
 
 ## Deployment
 GitHub Pages via `.github/workflows/deploy.yml` (push to `main`). The workflow passes the Pages base path as
-`BASE_PATH`; `vite.config.ts` reads it (`/` for a `Riju5380.github.io` repo, `/<repo>/` otherwise).
-In repo Settings → Pages, set Source to **GitHub Actions**.
+`BASE_PATH`; `vite.config.ts` reads it. In repo Settings → Pages, set Source to **GitHub Actions**.
 
 ## Git
 Commit at milestones with clear messages. Don't push unless the user asks.

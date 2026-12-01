@@ -37,12 +37,12 @@ export function CopyEmailButton({ email }: { email: string }) {
     <button
       type="button"
       onClick={copy}
-      className="group inline-flex items-center gap-2.5 rounded-full border border-line-strong px-5 py-3 text-sm text-ink transition-colors duration-300 hover:border-cyan/60 hover:bg-cyan/10"
+      className="group btn btn-ghost"
     >
       {state === 'copied' ? (
         <Check className="size-4 text-emerald-400" aria-hidden="true" />
       ) : (
-        <Copy className="size-4 text-muted transition-colors group-hover:text-cyan" aria-hidden="true" />
+        <Copy className="size-4 text-muted transition-colors group-hover:text-amber" aria-hidden="true" />
       )}
       <span>{state === 'copied' ? 'Copied to clipboard' : state === 'error' ? 'Couldn’t copy — select it manually' : 'Copy email'}</span>
       <span className="sr-only" aria-live="polite">

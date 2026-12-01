@@ -56,10 +56,25 @@ Tracks build progress of the portfolio. See [`CLAUDE.md`](./CLAUDE.md) for proje
 - [x] "Get it on Google Play" button, credit line, privacy disclaimer
 - [x] User reviewed redacted screenshots → committed
 
+### 8. Redesign — "Step into my room" (3D)
+- [x] Plan agreed with user: turn-in-place navigation, cozy stylized look, all CV projects, lighter 3D on phones
+- [x] three + react-three-fiber + drei, room chunk lazy-loaded (main bundle ~86 KB gzip, room ~306 KB gzip)
+- [x] Room built from primitives: window, bed + dream cloud, journey wall, desk + computer, door
+- [x] Time of day from the visitor's clock (dawn / day / sunset / night), sun/moon/stars/city lights, `?time=` preview
+- [x] Turning: wheel, drag, swipe/flick, ←/→, 1–5; click / Enter walks up to an object; Esc / scroll steps back
+- [x] Panels: About + time control, Dreams & hobbies, Journey timeline, project browser (7 tabs incl. Toolbox), Contact
+- [x] Content from CV: Guruvo, Abhivo & SIGMA KEY TECH, TFN, StockLearn, FileGuru, MUSEVERSE; school → Astfast journey
+- [x] Simple view (no WebGL / reduced motion / user choice), noscript text, new OG image (room at sunset)
+- [x] Checked at 1440×900 and 390×844 in all four times of day; build + lint clean
+- [ ] User review of wording (dreams, hobbies notes) and TFN tech stack
+- [ ] Screenshots for Guruvo / Abhivo / FileGuru (redacted) when available
+- [ ] Test on a real phone after deploy
+
 ## Assets / info to replace later
 - StockLearn screenshots in `src/assets/stocklearn/` when the app UI changes
 - `public/og-image.png` if you want a different social card
 - Add future projects in `src/config/projects.ts`
+- Guruvo / Abhivo / FileGuru screenshots (redact names first)
 
 ## Ideas / possible next steps
 - Code-split `motion` with `LazyMotion` to trim JS (~130 KB gzip now)
@@ -71,3 +86,4 @@ Tracks build progress of the portfolio. See [`CLAUDE.md`](./CLAUDE.md) for proje
 - 2026-10-12 — Built all sections. Fixed: masked headlines not revealing, mobile horizontal overflow (code panel), mobile menu collapsed by header backdrop-filter, tablet scroll-cue overlap. Verified at 3 breakpoints, reduced motion, sub-path build. Added Pages workflow + README.
 - 2026-10-12 — Pushed to GitHub. Merged the repo's initial commit, removed its Jekyll Pages workflow (it conflicted with the Vite deploy). First Actions deploy succeeded; live site verified (200, no console errors).
 - 2026-10-12 — Added SIGMA KEY TECH (Flutter, live on Play, built at Astfast for SIGMAKEY). Screens from demo account, personal details replaced (Demo High School / Arjun Roy / Ananya Roy / Rahul Roy). Awaiting user review before commit.
+- 2026-12-01 — Redesigned as a 3D room (user's concept). Node was missing on the Mac → installed via Homebrew. Old sections removed. Tuned lighting per time of day from screenshots; fixed cloud framing, journey string, panel overlap with HUD.

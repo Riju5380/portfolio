@@ -4,3 +4,6 @@ dist
 *.local
 .vite
 screenshorts/
+
+# personal documents (CV has a phone number)
+Srijit_Santra_CV.pdf
