@@ -92,3 +92,4 @@ Tracks build progress of the portfolio. See [`CLAUDE.md`](./CLAUDE.md) for proje
 - 2026-10-12 — Added SIGMA KEY TECH (Flutter, live on Play, built at Astfast for SIGMAKEY). Screens from demo account, personal details replaced (Demo High School / Arjun Roy / Ananya Roy / Rahul Roy). Awaiting user review before commit.
 - 2026-12-01 — Redesigned as a 3D room (user's concept). Node was missing on the Mac → installed via Homebrew. Old sections removed. Tuned lighting per time of day from screenshots; fixed cloud framing, journey string, panel overlap with HUD.
 - 2026-12-01 — User feedback: dreams = bike riding / games / photography, game cases (RDR II, TLOU II, RDR) on a shelf, TFN details, phone + CV on the door.
+- 2026-12-01 — Merged redesign/3d-room into main and pushed. Pages deploy succeeded; live site, CV download and OG image verified (200), room renders and desk opens projects.
