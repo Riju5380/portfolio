@@ -118,15 +118,16 @@ export const projects: Project[] = [
   {
     slug: 'tfn',
     title: 'TFN',
-    tagline: 'An EdTech app for learning to trade',
+    tagline: 'Learn to trade with courses, certificates and paper trading',
     status: 'Not yet on Play Store',
     tone: 'soon',
     description:
-      'Designed and developed by me. Learners watch lessons and practise paper trading with real stock market data, without risking real money. Video streams through Amazon CloudFront into a built-in media player.',
+      'Designed and developed by me. An EdTech app where learners buy trading courses, stream the lessons, finish them and earn a certificate. They can also practise paper trading: real-time stock market data with virtual money, so there’s no risk of losing real money while learning.',
     features: [
-      'Paper trading on real market data',
-      'Lesson streaming via Amazon CloudFront',
-      'Built-in media player',
+      'Buy trading courses in the app',
+      'Stream lessons via Amazon CloudFront in a built-in player',
+      'Certificates for completed courses',
+      'Paper trading on real-time market data with virtual money',
       'Screen recording and screenshots are blocked',
     ],
     tech: ['Flutter', 'AWS CloudFront'],

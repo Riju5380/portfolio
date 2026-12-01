@@ -66,7 +66,11 @@ Tracks build progress of the portfolio. See [`CLAUDE.md`](./CLAUDE.md) for proje
 - [x] Content from CV: Guruvo, Abhivo & SIGMA KEY TECH, TFN, StockLearn, FileGuru, MUSEVERSE; school → Astfast journey
 - [x] Simple view (no WebGL / reduced motion / user choice), noscript text, new OG image (room at sunset)
 - [x] Checked at 1440×900 and 390×844 in all four times of day; build + lint clean
-- [ ] User review of wording (dreams, hobbies notes) and TFN tech stack
+- [x] Dreams → bike riding, games, photography; favourite games shelf + controller by the bed
+- [x] TFN description from user (courses, streaming, certificates, paper trading)
+- [x] Door: phone number + Download CV (`public/Srijit_Santra_CV.pdf`)
+- [ ] User sends updated CV → replace `public/Srijit_Santra_CV.pdf` (and update `site.ts` if facts change)
+- [ ] Confirm TFN tech stack (listed: Flutter, AWS CloudFront)
 - [ ] Screenshots for Guruvo / Abhivo / FileGuru (redacted) when available
 - [ ] Test on a real phone after deploy
 
@@ -87,3 +91,4 @@ Tracks build progress of the portfolio. See [`CLAUDE.md`](./CLAUDE.md) for proje
 - 2026-10-12 — Pushed to GitHub. Merged the repo's initial commit, removed its Jekyll Pages workflow (it conflicted with the Vite deploy). First Actions deploy succeeded; live site verified (200, no console errors).
 - 2026-10-12 — Added SIGMA KEY TECH (Flutter, live on Play, built at Astfast for SIGMAKEY). Screens from demo account, personal details replaced (Demo High School / Arjun Roy / Ananya Roy / Rahul Roy). Awaiting user review before commit.
 - 2026-12-01 — Redesigned as a 3D room (user's concept). Node was missing on the Mac → installed via Homebrew. Old sections removed. Tuned lighting per time of day from screenshots; fixed cloud framing, journey string, panel overlap with HUD.
+- 2026-12-01 — User feedback: dreams = bike riding / games / photography, game cases (RDR II, TLOU II, RDR) on a shelf, TFN details, phone + CV on the door.

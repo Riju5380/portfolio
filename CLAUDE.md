@@ -7,12 +7,13 @@ stands in the middle and turns left/right through five stops; clicking an object
 | Stop | Object | Content |
 |---|---|---|
 | 1 | Window | About me + the sky/room lighting follows the **visitor's local time** (dawn / day / sunset / night) |
-| 2 | Bed | Dream cloud: dreams + hobbies (photography, weekend rides) |
+| 2 | Bed | Dream cloud: bike riding, playing games, photography; favourite games (RDR II, TLOU Part II, RDR) as cases on a wall shelf; controller on the blanket |
 | 3 | Journey wall | Framed cards: school → university → internship → Astfast |
 | 4 | Desk | Computer → project browser ("srijit@room: ~/projects"), skills as sticky notes |
-| 5 | Door | Thank-you hanger + contact |
+| 5 | Door | Thank-you hanger + contact: email, phone, Download CV, socials |
 
-All facts come from the CV (`Srijit_Santra_CV.pdf`, git-ignored — it contains a phone number).
+All facts come from the CV. The working copy in the project root is git-ignored; the published copy is
+`public/Srijit_Santra_CV.pdf` (Download CV on the door). To update the CV, replace that file, keeping the name.
 Progress is tracked in [`PROGRESS.md`](./PROGRESS.md). **Update it after every milestone** (tick items, add a dated log line).
 
 ## Stack
@@ -82,16 +83,17 @@ SIGMA KEY TECH screens (`src/assets/sigmakey/`) come from a demo account with ev
 (Demo High School / Arjun Roy / Ananya Roy / Rahul Roy / parent.demo@example.com / +91 90000 00000).
 Never add unredacted screenshots of the school apps; never commit account credentials.
 Guruvo, Abhivo, FileGuru have no screenshots yet (text cards). TFN blocks screenshots by design — keep it that way.
+TFN (user's description): buy trading courses, stream them, finish → certificate; paper trading on real-time data with virtual money. Source is private.
 
 ## Content & honesty rules (must follow)
 - Never invent employers, qualifications, clients, testimonials, download counts, achievements, or years of experience.
 - No skill percentages / proficiency bars. No trophies/awards in the room (none are on the CV).
 - Projects: only those in the CV or confirmed by the user (Guruvo, Abhivo & SIGMA KEY TECH, TFN, StockLearn, FileGuru, MUSEVERSE).
-- Dreams in `site.ts` are drawn from the CV profile — the user may rewrite them.
+- Dreams = bike riding, playing games, photography (user-confirmed). Game cases show title text only — no logos or box art.
 - StockLearn data is illustrative; keep its "learning/demo, not real trading" disclaimer.
 - AI copy: AI assists the workflow; it does not replace engineering judgment.
 - No fake functionality: every button must work. No contact form unless wired to a real service.
-- Don't publish the phone number from the CV unless the user asks.
+- Phone number and CV download on the door were approved by the user (2026-12-01).
 
 ## Accessibility & motion rules
 - The room is opt-out: "Simple view" button, `#simple`, automatic when WebGL is missing, and the default for

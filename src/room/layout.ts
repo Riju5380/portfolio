@@ -39,10 +39,10 @@ const raw: Omit<Stop, 'index'>[] = [
   {
     id: 'bed',
     label: 'Bed',
-    caption: 'My dreams and hobbies',
+    caption: 'Bike rides, games and photography',
     target: [2.9, 1.35, -1.8],
-    focusPos: [0.2, 1.72, 0.45],
-    focusLook: [3.0, 1.55, -1.85],
+    focusPos: [0.1, 1.72, 0.5],
+    focusLook: [2.8, 1.55, -2.3],
     marker: [2.85, 2.95, -1.8],
   },
   {

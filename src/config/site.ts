@@ -9,6 +9,9 @@ export const site = {
   role: 'App Developer',
   location: 'Kolkata, West Bengal',
   email: 'srijitsantra904@gmail.com',
+  phone: { label: '+91 98830 45957', href: 'tel:+919883045957' },
+  /** Replace public/Srijit_Santra_CV.pdf to update the CV (keep the same file name). */
+  cvFile: 'Srijit_Santra_CV.pdf',
 
   welcome: {
     title: 'Welcome to my room.',
@@ -32,18 +35,21 @@ export const site = {
     ],
   },
 
-  // The bed. Dreams are drawn from the CV's profile — rewrite them in your own words any time.
+  // The bed: what Srijit dreams about when he's not building apps
   dreams: {
     title: 'What I dream about',
+    intro: 'When I’m not building apps, this is where my head is.',
     items: [
-      { title: 'Apps that fix everyday problems', note: 'FileGuru started as one of mine: one free app that opens any file.' },
-      { title: 'Pixel-perfect, creative interfaces', note: 'The kind of UI where people notice the small details.' },
-      { title: 'A great team, anywhere', note: 'I’m open to relocating or working remotely.' },
+      { id: 'rides', title: 'Bike riding', note: 'Weekend rides, out on the road once the week is done.' },
+      { id: 'games', title: 'Playing games', note: 'My favourites sit on the shelf by the bed.' },
+      { id: 'photography', title: 'Photography', note: 'Chasing good light and small details.' },
     ],
   },
-  hobbies: [
-    { id: 'photography', title: 'Photography', note: 'Chasing good light and small details.' },
-    { id: 'rides', title: 'Weekend rides', note: 'Out on the road once the week is done.' },
+  // Favourite games, shown as cases on the shelf by the bed
+  games: [
+    { title: 'Red Dead Redemption 2', short: ['RED DEAD', 'REDEMPTION', 'II'], bg: '#7a1414', ink: '#f4e4c8' },
+    { title: 'The Last of Us Part II', short: ['THE LAST', 'OF US', 'PART II'], bg: '#1d3532', ink: '#e6efe9' },
+    { title: 'Red Dead Redemption', short: ['RED DEAD', 'REDEMPTION', ''], bg: '#b98a46', ink: '#2a1a0c' },
   ],
 
   // The wall — oldest first

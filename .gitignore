@@ -5,5 +5,5 @@ dist
 .vite
 screenshorts/
 
-# personal documents (CV has a phone number)
-Srijit_Santra_CV.pdf
+# working copy of the CV in the project root (the published one lives in public/)
+/Srijit_Santra_CV.pdf

@@ -374,14 +374,14 @@ export function keyboardKeys() {
 }
 
 /** Simple line icons for the dream cloud. */
-export function dreamIcon(kind: 'camera' | 'bike' | 'star') {
+export function dreamIcon(kind: 'camera' | 'bike' | 'gamepad') {
   return canvasTexture(256, 256, (ctx, w, h) => {
     ctx.clearRect(0, 0, w, h)
     ctx.fillStyle = '#ffffff'
     ctx.beginPath()
     ctx.arc(w / 2, h / 2, 120, 0, Math.PI * 2)
     ctx.fill()
-    ctx.strokeStyle = kind === 'camera' ? '#2d6a8a' : kind === 'bike' ? '#ee6c4d' : '#8c5e9e'
+    ctx.strokeStyle = kind === 'camera' ? '#2d6a8a' : kind === 'bike' ? '#ee6c4d' : '#5b8e7d'
     ctx.fillStyle = ctx.strokeStyle
     ctx.lineWidth = 12
     ctx.lineCap = 'round'
@@ -411,15 +411,51 @@ export function dreamIcon(kind: 'camera' | 'bike' | 'star') {
       ctx.lineTo(172, 82)
       ctx.stroke()
     } else {
+      // gamepad
       ctx.beginPath()
-      for (let i = 0; i < 10; i++) {
-        const a = (i / 10) * Math.PI * 2 - Math.PI / 2
-        const r = i % 2 ? 36 : 84
-        ctx.lineTo(128 + Math.cos(a) * r, 132 + Math.sin(a) * r)
-      }
+      ctx.moveTo(78, 92)
+      ctx.lineTo(178, 92)
+      ctx.bezierCurveTo(214, 92, 226, 150, 218, 176)
+      ctx.bezierCurveTo(210, 200, 186, 196, 172, 172)
+      ctx.lineTo(84, 172)
+      ctx.bezierCurveTo(70, 196, 46, 200, 38, 176)
+      ctx.bezierCurveTo(30, 150, 42, 92, 78, 92)
       ctx.closePath()
+      ctx.stroke()
+      ctx.beginPath()
+      ctx.moveTo(84, 116)
+      ctx.lineTo(84, 148)
+      ctx.moveTo(68, 132)
+      ctx.lineTo(100, 132)
+      ctx.stroke()
+      ctx.beginPath()
+      ctx.arc(166, 122, 8, 0, Math.PI * 2)
+      ctx.arc(186, 142, 8, 0, Math.PI * 2)
       ctx.fill()
     }
+  })
+}
+
+/** Game case cover: title type only (no logos or box art). */
+export function gameCover(g: { short: readonly string[]; bg: string; ink: string }) {
+  return canvasTexture(300, 400, (ctx, w, h) => {
+    ctx.fillStyle = g.bg
+    ctx.fillRect(0, 0, w, h)
+    const grad = ctx.createLinearGradient(0, 0, 0, h)
+    grad.addColorStop(0, 'rgba(0,0,0,0)')
+    grad.addColorStop(1, 'rgba(0,0,0,0.45)')
+    ctx.fillStyle = grad
+    ctx.fillRect(0, 0, w, h)
+    ctx.fillStyle = 'rgba(0,0,0,0.55)'
+    ctx.fillRect(0, 0, w, 34)
+    ctx.fillStyle = g.ink
+    ctx.textAlign = 'center'
+    const lines = g.short.filter(Boolean)
+    lines.forEach((l, i) => {
+      const big = l.length <= 3 || l.startsWith('PART')
+      ctx.font = `700 ${big ? 70 : 50}px ${FONT.display}`
+      ctx.fillText(l, w / 2, h - 36 - (lines.length - 1 - i) * 62)
+    })
   })
 }
 

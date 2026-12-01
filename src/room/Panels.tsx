@@ -24,7 +24,7 @@ const PANELS: Record<Exclude<StopId, 'desk'>, { eyebrow: string; title: string; 
       </div>
     ),
   },
-  bed: { eyebrow: 'The bed', title: site.dreams.title, subtitle: 'Dreams and hobbies', body: () => <DreamsContent /> },
+  bed: { eyebrow: 'The bed', title: site.dreams.title, subtitle: site.dreams.intro, body: () => <DreamsContent /> },
   wall: { eyebrow: 'The journey wall', title: 'The journey so far', subtitle: 'School, university and work', body: () => <JourneyContent /> },
   door: { eyebrow: 'The door', title: site.contact.title, subtitle: 'Before you go', body: () => <ContactContent /> },
 }

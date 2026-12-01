@@ -5,7 +5,8 @@ import { env } from '../envState'
 import { stopById } from '../layout'
 import { Ball, Box, Cyl, Sign } from '../parts'
 import { rig, room } from '../store'
-import { dreamIcon, ridePoster, zzz } from '../textures'
+import { site } from '../../config/site'
+import { dreamIcon, gameCover, ridePoster, zzz } from '../textures'
 import { Hotspot } from './Hotspot'
 
 const bedView = new Vector3(...stopById('bed').focusPos)
@@ -57,15 +58,49 @@ export function BedArea() {
           <Cyl args={[0.035, 0.035, 0.07]} position={[-0.07, 0.04, 0]} rotation={[0, 0, Math.PI / 2]} color="#111" rough={0.3} />
         </group>
 
+        <GameShelf />
+        <Controller />
         <DreamCloud />
       </group>
     </Hotspot>
   )
 }
 
+/** Wall shelf beside the window with my favourite games on display. */
+function GameShelf() {
+  const covers = useMemo(() => site.games.map((g) => gameCover(g)), [])
+  return (
+    <group position={[2.78, 1.42, -3.86]}>
+      <Box size={[1.0, 0.035, 0.24]} color="#a8754d" />
+      <Box size={[0.03, 0.12, 0.2]} position={[-0.42, -0.07, -0.01]} color="#8a5a3b" />
+      <Box size={[0.03, 0.12, 0.2]} position={[0.42, -0.07, -0.01]} color="#8a5a3b" />
+      {covers.map((tex, i) => (
+        <group key={i} position={[(i - 1) * 0.31, 0.175, 0.01]} rotation={[-0.12, (1 - i) * 0.08, 0]}>
+          <Box size={[0.25, 0.32, 0.02]} color="#101114" rough={0.4} radius={0.006} />
+          <Sign map={tex} size={[0.24, 0.31]} position={[0, 0, 0.0105]} />
+        </group>
+      ))}
+    </group>
+  )
+}
+
+/** A game controller left on the blanket. */
+function Controller() {
+  return (
+    <group position={[2.25, 0.665, -1.35]} rotation={[0, 0.7, 0]}>
+      <Box size={[0.17, 0.035, 0.09]} color="#1c1d22" radius={0.015} rough={0.4} />
+      <Ball r={0.035} position={[-0.07, -0.002, 0.04]} color="#1c1d22" rough={0.4} scale={[1, 0.55, 1.3]} />
+      <Ball r={0.035} position={[0.07, -0.002, 0.04]} color="#1c1d22" rough={0.4} scale={[1, 0.55, 1.3]} />
+      <Cyl args={[0.012, 0.012, 0.016]} position={[-0.035, 0.022, 0.015]} color="#3a3d45" />
+      <Cyl args={[0.012, 0.012, 0.016]} position={[0.035, 0.022, 0.015]} color="#3a3d45" />
+      <Box size={[0.03, 0.004, 0.012]} position={[0, 0.019, -0.02]} color="#7fd1c8" emissive="#7fd1c8" emissiveIntensity={0.8} cast={false} />
+    </group>
+  )
+}
+
 function DreamCloud() {
   const group = useRef<Group>(null)
-  const icons = useMemo(() => [dreamIcon('camera'), dreamIcon('bike'), dreamIcon('star')], [])
+  const icons = useMemo(() => [dreamIcon('camera'), dreamIcon('bike'), dreamIcon('gamepad')], [])
   const z = useMemo(() => zzz(), [])
   const zRefs = useRef<(Mesh | null)[]>([])
   const iconRefs = useRef<(Mesh | null)[]>([])
