@@ -10,7 +10,7 @@ stands in the middle and turns left/right through five stops; clicking an object
 | 2 | Bed | Dream cloud: bike riding, playing games, photography; favourite games (RDR II, TLOU Part II, RDR) as cases on a wall shelf; controller on the blanket |
 | 3 | Journey wall | Framed cards: school → university → internship → Astfast |
 | 4 | Desk | Computer → project browser ("srijit@room: ~/projects"), skills as sticky notes |
-| 5 | Door | Thank-you hanger + contact: email, phone, Download CV, socials |
+| 5 | Door | Thank-you hanger + contact: email, phone, Download CV, socials; full-face helmet and bike key on the hooks |
 
 All facts come from the CV. The working copy in the project root is git-ignored; the published copy is
 `public/Srijit_Santra_CV.pdf` (Download CV on the door). To update the CV, replace that file, keeping the name.
@@ -53,6 +53,7 @@ src/
     envState.ts        # lighting keyframes over 24h, live `env` object
     textures.ts        # canvas-drawn textures (cards, sticky notes, posters, monitor, city windows…)
     parts.tsx, util.ts # primitives (Box/Cyl/Ball/Sign), seeded random
+    art/gameCovers.ts  # (in src/) original game-cover drawings, shared by 3D shelf and panel — no three import
     scene/             # Lights+EnvDriver, Outside (sky, sun/moon, city), Shell (walls, window, clock, shelf), Bed, JourneyWall, Desk, Door, Hotspot+Markers
     Hud.tsx, Panels.tsx
 public/                # favicon.svg, og-image.png (room at sunset), robots.txt
@@ -89,7 +90,9 @@ TFN (user's description): buy trading courses, stream them, finish → certifica
 - Never invent employers, qualifications, clients, testimonials, download counts, achievements, or years of experience.
 - No skill percentages / proficiency bars. No trophies/awards in the room (none are on the CV).
 - Projects: only those in the CV or confirmed by the user (Guruvo, Abhivo & SIGMA KEY TECH, TFN, StockLearn, FileGuru, MUSEVERSE).
-- Dreams = bike riding, playing games, photography (user-confirmed). Game cases show title text only — no logos or box art.
+- Dreams = bike riding, playing games, photography (user-confirmed). Game covers are ORIGINAL art drawn in
+  `src/art/gameCovers.ts` (landscapes + title text). Never use the official box art, logos or game characters —
+  they're copyrighted; only use an image the user has rights to.
 - StockLearn data is illustrative; keep its "learning/demo, not real trading" disclaimer.
 - AI copy: AI assists the workflow; it does not replace engineering judgment.
 - No fake functionality: every button must work. No contact form unless wired to a real service.

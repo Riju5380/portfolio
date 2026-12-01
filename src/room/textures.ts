@@ -2,6 +2,7 @@ import { CanvasTexture, RepeatWrapping, SRGBColorSpace } from 'three'
 import { projects } from '../config/projects'
 import { site, type JourneyItem } from '../config/site'
 import { seeded } from './util'
+import { drawGameCover, type GameCover } from '../art/gameCovers'
 
 // Everything readable inside the room (cards, sticky notes, posters, the monitor)
 // is drawn on a <canvas> at runtime: no image downloads, crisp text, easy to edit
@@ -436,27 +437,9 @@ export function dreamIcon(kind: 'camera' | 'bike' | 'gamepad') {
   })
 }
 
-/** Game case cover: title type only (no logos or box art). */
-export function gameCover(g: { short: readonly string[]; bg: string; ink: string }) {
-  return canvasTexture(300, 400, (ctx, w, h) => {
-    ctx.fillStyle = g.bg
-    ctx.fillRect(0, 0, w, h)
-    const grad = ctx.createLinearGradient(0, 0, 0, h)
-    grad.addColorStop(0, 'rgba(0,0,0,0)')
-    grad.addColorStop(1, 'rgba(0,0,0,0.45)')
-    ctx.fillStyle = grad
-    ctx.fillRect(0, 0, w, h)
-    ctx.fillStyle = 'rgba(0,0,0,0.55)'
-    ctx.fillRect(0, 0, w, 34)
-    ctx.fillStyle = g.ink
-    ctx.textAlign = 'center'
-    const lines = g.short.filter(Boolean)
-    lines.forEach((l, i) => {
-      const big = l.length <= 3 || l.startsWith('PART')
-      ctx.font = `700 ${big ? 70 : 50}px ${FONT.display}`
-      ctx.fillText(l, w / 2, h - 36 - (lines.length - 1 - i) * 62)
-    })
-  })
+/** Game case cover: original art + title (see src/art/gameCovers.ts). */
+export function gameCover(g: GameCover) {
+  return canvasTexture(300, 400, (ctx, w, h) => drawGameCover(ctx, w, h, g))
 }
 
 export function zzz() {

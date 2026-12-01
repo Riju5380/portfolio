@@ -68,8 +68,8 @@ const raw: Omit<Stop, 'index'>[] = [
     label: 'Door',
     caption: 'Say hello on your way out',
     target: [-4, 1.2, 0.6],
-    focusPos: [-1.55, 1.52, 0.6],
-    focusLook: [-4, 1.3, 0.6],
+    focusPos: [-1.3, 1.5, 1.05],
+    focusLook: [-4, 1.32, 1.05],
     marker: [-3.85, 2.45, 0.6],
   },
 ]

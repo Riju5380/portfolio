@@ -1,5 +1,6 @@
 import { Bike, Camera, Gamepad2 } from 'lucide-react'
 import { site } from '../config/site'
+import { GameCoverArt } from './GameCoverArt'
 
 const ICONS = { rides: Bike, games: Gamepad2, photography: Camera } as const
 
@@ -27,17 +28,7 @@ export function DreamsContent() {
         <ol className="grid grid-cols-3 gap-3">
           {site.games.map((g) => (
             <li key={g.title}>
-              <div
-                className="flex aspect-[4/5] flex-col justify-end rounded-lg p-2.5 shadow-[inset_0_6px_0_rgb(0_0_0/0.35)]"
-                style={{ background: g.bg, color: g.ink }}
-                aria-hidden="true"
-              >
-                {g.short.filter(Boolean).map((l) => (
-                  <span key={l} className="block font-display text-[0.7rem] leading-tight font-bold tracking-wide sm:text-xs">
-                    {l}
-                  </span>
-                ))}
-              </div>
+              <GameCoverArt game={g} />
               <p className="mt-2 text-xs leading-snug text-ink/85">{g.title}</p>
             </li>
           ))}

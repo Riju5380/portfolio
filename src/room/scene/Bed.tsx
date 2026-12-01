@@ -10,6 +10,9 @@ import { dreamIcon, gameCover, ridePoster, zzz } from '../textures'
 import { Hotspot } from './Hotspot'
 
 const bedView = new Vector3(...stopById('bed').focusPos)
+// face the cloud toward where the visitor stands
+// rotation that points the cloud's local -x at the viewer: atan2(dz, -dx) of (viewer - cloud)
+const CLOUD_YAW = Math.atan2(0.5 - -1.85, 2.75 - 0.1)
 
 /** Bed, nightstand, lamp, and a dream cloud with my hobbies floating above the pillow. */
 export function BedArea() {
@@ -119,7 +122,7 @@ function DreamCloud() {
     iconRefs.current.forEach((m, i) => {
       if (!m) return
       m.lookAt(bedView)
-      if (!still) m.position.y = 0.02 + Math.sin(t * 1.2 + i * 2) * 0.03
+      if (!still) m.position.y = Math.sin(t * 1.2 + i * 2) * 0.015
     })
     zRefs.current.forEach((m, i) => {
       if (!m) return
@@ -131,21 +134,24 @@ function DreamCloud() {
     })
   })
 
+  // Local space: z = across (left → right as seen from the room), -x = toward the viewer.
   const puffs: [number, number, number, number][] = [
-    [0, 0, 0, 0.32],
-    [0.34, -0.06, 0.12, 0.26],
-    [-0.36, -0.05, -0.08, 0.27],
-    [0.12, 0.2, -0.05, 0.27],
-    [-0.16, 0.16, 0.22, 0.22],
-    [0.08, -0.12, -0.34, 0.24],
-    [0.05, -0.1, 0.36, 0.24],
+    [0.06, 0, 0, 0.36],
+    [0.04, -0.06, 0.38, 0.3],
+    [0.04, -0.06, -0.38, 0.3],
+    [0.08, 0.2, 0.18, 0.28],
+    [0.08, 0.22, -0.16, 0.27],
+    [0.04, -0.1, 0.66, 0.21],
+    [0.04, -0.1, -0.66, 0.21],
+    [0.16, 0.05, 0, 0.32],
   ]
 
   return (
     <>
-      <group ref={group} position={[2.75, 2.3, -1.85]}>
+      {/* turned so its wide side faces the room */}
+      <group ref={group} position={[2.75, 2.3, -1.85]} rotation={[0, CLOUD_YAW, 0]}>
         {puffs.map(([x, y, zz, r], i) => (
-          <mesh key={i} position={[x, y, zz]} scale={[1, 0.8, 1.25]}>
+          <mesh key={i} position={[x, y, zz]} scale={[0.7, 0.85, 1.1]}>
             <sphereGeometry args={[r, 20, 14]} />
             <meshStandardMaterial
               ref={(m) => {
@@ -157,15 +163,15 @@ function DreamCloud() {
             />
           </mesh>
         ))}
-        {/* hobby icons on the front of the cloud */}
+        {/* the three dreams, sitting on the face of the cloud */}
         {icons.map((tex, i) => (
-          <group key={i} position={[-0.68, 0.02, (i - 1) * 0.38]}>
+          <group key={i} position={[-0.3, i === 1 ? 0.07 : -0.01, (i - 1) * 0.3]}>
             <mesh
               ref={(m) => {
                 iconRefs.current[i] = m
               }}
             >
-              <planeGeometry args={[0.2, 0.2]} />
+              <planeGeometry args={[0.22, 0.22]} />
               <meshBasicMaterial map={tex} transparent toneMapped={false} />
             </mesh>
           </group>

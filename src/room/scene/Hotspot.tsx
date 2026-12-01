@@ -1,4 +1,5 @@
 import { Html } from '@react-three/drei'
+import { MousePointerClick } from 'lucide-react'
 import type { ThreeEvent } from '@react-three/fiber'
 import type { ReactNode } from 'react'
 import { STOPS, type StopId } from '../layout'
@@ -47,8 +48,8 @@ export function Markers() {
               className={`marker pointer-events-auto ${on ? 'marker-on' : ''}`}
               aria-label={`Look closer at the ${s.label.toLowerCase()}`}
             >
-              <span className="marker-dot" aria-hidden="true" />
-              <span className="marker-label">{s.label}</span>
+              <MousePointerClick className="size-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+              <span>{s.label}</span>
             </button>
           </Html>
         )

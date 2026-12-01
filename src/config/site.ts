@@ -1,3 +1,5 @@
+import type { GameCover } from '../art/gameCovers'
+
 // Single source of truth for personal info, links, and copy.
 // Every fact here comes from Srijit's CV. Edit values here — the room and the
 // simple view both read from this file.
@@ -46,11 +48,12 @@ export const site = {
     ],
   },
   // Favourite games, shown as cases on the shelf by the bed
+  // Cover art is original (src/art/gameCovers.ts), not the official box art.
   games: [
-    { title: 'Red Dead Redemption 2', short: ['RED DEAD', 'REDEMPTION', 'II'], bg: '#7a1414', ink: '#f4e4c8' },
-    { title: 'The Last of Us Part II', short: ['THE LAST', 'OF US', 'PART II'], bg: '#1d3532', ink: '#e6efe9' },
-    { title: 'Red Dead Redemption', short: ['RED DEAD', 'REDEMPTION', ''], bg: '#b98a46', ink: '#2a1a0c' },
-  ],
+    { title: 'Red Dead Redemption 2', short: ['RED DEAD', 'REDEMPTION', 'II'], art: 'western-red', ink: '#fbe9cf' },
+    { title: 'The Last of Us Part II', short: ['THE LAST', 'OF US', 'PART II'], art: 'overgrown-city', ink: '#eef6ea' },
+    { title: 'Red Dead Redemption', short: ['RED DEAD', 'REDEMPTION'], art: 'western-sepia', ink: '#fff4df' },
+  ] satisfies GameCover[],
 
   // The wall — oldest first
   journey: [
