@@ -94,3 +94,4 @@ Tracks build progress of the portfolio. See [`CLAUDE.md`](./CLAUDE.md) for proje
 - 2026-12-01 — User feedback: dreams = bike riding / games / photography, game cases (RDR II, TLOU II, RDR) on a shelf, TFN details, phone + CV on the door.
 - 2026-12-01 — Merged redesign/3d-room into main and pushed. Pages deploy succeeded; live site, CV download and OG image verified (200), room renders and desk opens projects.
 - 2026-12-01 — Feedback round 2: dream icons now sit on the cloud (cloud faces the viewer); original cover art for the game cases (official posters declined: copyright); new full-face helmet + bike key on the hooks; markers are click-icon + label pills (no pulsing dot); door view widened to show the hooks.
+- 2026-12-04 — Project deep links for the CV: `/#guruvo`, `/#parent-apps`, `/#tfn`, `/#stocklearn`, `/#fileguru`, `/#museverse` open the simple view scrolled to that project. Each card has a link icon that copies its URL. Type-check and lint pass.

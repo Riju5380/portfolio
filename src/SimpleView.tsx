@@ -1,5 +1,5 @@
-import { Bed, Box, DoorOpen, Milestone, Monitor, Sun } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { Bed, Box, DoorOpen, Link2, Milestone, Monitor, Sun } from 'lucide-react'
+import { useEffect, type ReactNode } from 'react'
 import { projects } from './config/projects'
 import { site } from './config/site'
 import { AboutContent } from './content/About'
@@ -28,6 +28,11 @@ function Section({ id, icon, eyebrow, title, children }: { id: string; icon: Rea
 /** The whole room as a plain, scrolling page — for reduced motion, no WebGL, or anyone who prefers it. */
 export function SimpleView({ onRoom, canRoom }: { onRoom: () => void; canRoom: boolean }) {
   const ic = 'size-3.5'
+  // The page renders after load, so the browser can't jump to a #hash by itself.
+  useEffect(() => {
+    if (!location.hash || location.hash === '#simple') return
+    document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView()
+  }, [])
   return (
     <div className="min-h-svh bg-bg">
       <a href="#main" className="fixed top-3 left-3 z-50 -translate-y-20 rounded-full bg-ink px-4 py-2 text-sm text-bg focus:translate-y-0">
@@ -76,7 +81,16 @@ export function SimpleView({ onRoom, canRoom }: { onRoom: () => void; canRoom: b
         <Section id="projects" icon={<Monitor className={ic} aria-hidden="true" />} eyebrow="The desk" title="Projects">
           <div className="space-y-14">
             {projects.map((p) => (
-              <div key={p.slug} className="rounded-3xl border border-line bg-bg-2/60 p-5 sm:p-7">
+              <div key={p.slug} id={p.slug} className="relative scroll-mt-6 rounded-3xl border border-line bg-bg-2/60 p-5 sm:p-7">
+                <a
+                  href={`#${p.slug}`}
+                  onClick={() => navigator.clipboard?.writeText(`${location.origin}${location.pathname}#${p.slug}`).catch(() => {})}
+                  className="absolute top-4 right-4 inline-flex items-center gap-1 rounded-full p-1.5 text-xs text-muted hover:text-amber sm:top-5 sm:right-5"
+                  title="Link to this project (copied on click)"
+                >
+                  <Link2 className="size-4" aria-hidden="true" />
+                  <span className="sr-only">Link to {p.title}</span>
+                </a>
                 <ProjectDetail project={p} />
               </div>
             ))}

@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState } from 'react'
 import { SimpleView } from './SimpleView'
+import { projects } from './config/projects'
 
 // The 3D room is loaded on demand so the simple view (and the loader) appear fast.
 const RoomExperience = lazy(() => import('./room/RoomExperience'))
@@ -19,6 +20,8 @@ function hasWebGL() {
 function initialMode(canRoom: boolean): Mode {
   if (!canRoom) return 'simple'
   if (location.hash === '#simple') return 'simple'
+  // A direct project link (e.g. /#guruvo) lands on that project in the plain page.
+  if (projects.some((p) => `#${p.slug}` === location.hash)) return 'simple'
   try {
     const saved = localStorage.getItem(KEY)
     if (saved === 'room' || saved === 'simple') return saved
