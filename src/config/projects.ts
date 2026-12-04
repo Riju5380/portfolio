@@ -14,6 +14,28 @@ import skSwitcher from '../assets/sigmakey/03-switcher.webp'
 import skNotices from '../assets/sigmakey/04-notices.webp'
 import skProfile from '../assets/sigmakey/05-profile.webp'
 import skSettings from '../assets/sigmakey/06-settings.webp'
+import gvHome from '../assets/guruvo/01-home.jpg'
+import gvRoster from '../assets/guruvo/02-roster.jpg'
+import gvMarking from '../assets/guruvo/03-marking.jpg'
+import gvCalendar from '../assets/guruvo/04-calendar.jpg'
+import gvNotices from '../assets/guruvo/05-notices.jpg'
+import gvDark from '../assets/guruvo/06-dark.jpg'
+import abOverview from '../assets/abhivo/01-overview.jpg'
+import abReports from '../assets/abhivo/02-reports.jpg'
+import abLeave from '../assets/abhivo/03-leave.jpg'
+import abFee from '../assets/abhivo/04-fee.jpg'
+import tfHome from '../assets/tfn/01-home.jpg'
+import tfCourses from '../assets/tfn/02-courses.jpg'
+import tfCurriculum from '../assets/tfn/03-curriculum.jpg'
+import tfLive from '../assets/tfn/04-live-calls.jpg'
+import tfCerts from '../assets/tfn/05-certificates.jpg'
+import tfChat from '../assets/tfn/06-chat.jpg'
+import fgLibrary from '../assets/fileguru/01-library.jpg'
+import fgPdf from '../assets/fileguru/02-pdf.jpg'
+import fgWord from '../assets/fileguru/03-word.jpg'
+import fgExcel from '../assets/fileguru/04-excel.jpg'
+import fgSlides from '../assets/fileguru/05-slides.jpg'
+import fgEpub from '../assets/fileguru/06-epub.jpg'
 
 export type Screenshot = { src: string; alt: string; label: string }
 
@@ -60,6 +82,41 @@ export const sigmaKeyScreens = {
   settings: { src: skSettings, alt: 'Settings with switch student, theme mode, change password, privacy policy and log out', label: 'Settings' },
 } satisfies Record<string, Screenshot>
 
+// Guruvo, Abhivo, TFN and FileGuru screens use sample data only (fictional school, people and files).
+export const guruvoScreens = {
+  home: { src: gvHome, alt: 'Guruvo home with a greeting, live in and out status, and the teacher’s overall attendance', label: 'Home' },
+  roster: { src: gvRoster, alt: 'Class roster with Absent and On Leave filters and a Mark Present button for each student', label: 'Students' },
+  marking: { src: gvMarking, alt: 'Attendance marking mode with checkboxes and Absent or On leave tags for each student', label: 'Mark attendance' },
+  calendar: { src: gvCalendar, alt: 'Attendance calendar marking present, absent, holiday and event days', label: 'Calendar' },
+  notices: { src: gvNotices, alt: 'Notice board with Academic, Administrative and General notices from the school admin', label: 'Notices' },
+  dark: { src: gvDark, alt: 'Guruvo attendance screen in dark mode', label: 'Dark mode' },
+} satisfies Record<string, Screenshot>
+
+export const abhivoScreens = {
+  overview: { src: abOverview, alt: 'Abhivo overview with live gate in and out times for two children', label: 'Overview' },
+  reports: { src: abReports, alt: 'Progress reports uploaded by the school, filtered by child', label: 'Reports' },
+  leave: { src: abLeave, alt: 'Leave form with student selection and reason categories', label: 'Apply for leave' },
+  fee: { src: abFee, alt: 'Fee screen with amount due, a progress bar and payment history', label: 'Fees' },
+} satisfies Record<string, Screenshot>
+
+export const tfnScreens = {
+  home: { src: tfHome, alt: 'TFN home with a course for you and a study streak card', label: 'Home' },
+  courses: { src: tfCourses, alt: 'Course list with search, category filters and premium trading courses', label: 'Courses' },
+  curriculum: { src: tfCurriculum, alt: 'Course modules with lessons, a progress checklist and a locked final exam', label: 'Curriculum' },
+  live: { src: tfLive, alt: 'Live trading calls with entry, target and stop loss values', label: 'Live calls' },
+  certs: { src: tfCerts, alt: 'Certifications screen listing earned course certificates', label: 'Certificates' },
+  chat: { src: tfChat, alt: 'Community chat between learners', label: 'Community' },
+} satisfies Record<string, Screenshot>
+
+export const fileGuruScreens = {
+  library: { src: fgLibrary, alt: 'FileGuru library with recent files and browse by file type', label: 'Library' },
+  pdf: { src: fgPdf, alt: 'A PDF report open in the viewer with page counter', label: 'PDF' },
+  word: { src: fgWord, alt: 'A Word document open in the viewer', label: 'Word' },
+  excel: { src: fgExcel, alt: 'A spreadsheet open with sheet tabs', label: 'Excel' },
+  slides: { src: fgSlides, alt: 'A presentation open with a slideshow button', label: 'Slides' },
+  epub: { src: fgEpub, alt: 'An EPUB book open in the reader', label: 'Books' },
+} satisfies Record<string, Screenshot>
+
 export const projects: Project[] = [
   {
     slug: 'guruvo',
@@ -78,7 +135,8 @@ export const projects: Project[] = [
     tech: ['Flutter', 'Riverpod', 'Firebase', 'REST API'],
     credit: 'Built at Astfast Infotech',
     links: [{ label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.astfast.astfast_teacher_app', kind: 'play' }],
-    noScreensNote: 'Screens coming soon. Until then, the Play Store page has the latest look.',
+    screenshots: [guruvoScreens.home, guruvoScreens.roster, guruvoScreens.marking, guruvoScreens.calendar, guruvoScreens.notices, guruvoScreens.dark],
+    disclaimer: 'Screenshots use sample data: a fictional school, teacher and students.',
     icon: { bg: '#4F7CFF', glyph: 'G' },
   },
   {
@@ -104,6 +162,10 @@ export const projects: Project[] = [
       { label: 'SIGMA KEY TECH on Google Play', href: 'https://play.google.com/store/apps/details?id=com.school.parent.parent_app', kind: 'play' },
     ],
     screenshots: [
+      abhivoScreens.overview,
+      abhivoScreens.reports,
+      abhivoScreens.leave,
+      abhivoScreens.fee,
       sigmaKeyScreens.attendance,
       sigmaKeyScreens.calendar,
       sigmaKeyScreens.switcher,
@@ -112,7 +174,7 @@ export const projects: Project[] = [
       sigmaKeyScreens.settings,
     ],
     disclaimer:
-      'Screenshots are from a SIGMA KEY TECH demo account. Student, guardian and school names have been replaced to protect privacy.',
+      'Abhivo screens use sample data. SIGMA KEY TECH screens are from a demo account. Student, guardian and school names are fictional.',
     icon: { bg: '#10B981', glyph: 'A' },
   },
   {
@@ -133,7 +195,8 @@ export const projects: Project[] = [
     tech: ['Flutter', 'AWS CloudFront'],
     credit: 'Built at Astfast Infotech',
     links: [],
-    noScreensNote: 'No screenshots here, on purpose: the app blocks screen recording and screenshots to protect its course content.',
+    screenshots: [tfnScreens.home, tfnScreens.courses, tfnScreens.curriculum, tfnScreens.live, tfnScreens.certs, tfnScreens.chat],
+    disclaimer: 'Screenshots use sample data. Learners, courses and market figures shown are illustrative.',
     icon: { bg: '#F59E0B', glyph: 'T' },
   },
   {
@@ -185,7 +248,8 @@ export const projects: Project[] = [
     tech: ['Kotlin', 'Jetpack Compose', 'Android'],
     credit: 'Personal project',
     links: [],
-    noScreensNote: 'Work in progress. Screens will land here once it’s polished.',
+    screenshots: [fileGuruScreens.library, fileGuruScreens.pdf, fileGuruScreens.word, fileGuruScreens.excel, fileGuruScreens.slides, fileGuruScreens.epub],
+    disclaimer: 'Work in progress. Screens show sample files.',
     icon: { bg: '#8B5CF6', glyph: 'F' },
   },
   {
